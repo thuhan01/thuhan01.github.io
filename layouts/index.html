@@ -1,13 +1,7 @@
 {{- define "main" -}}
-  {{- $parents := where .Site.RegularPages "Params.dreamblog_parent" true -}}
-  {{- $home := .Site.GetPage "/wannagame-freshman-2026.md" -}}
-  {{- if not $home -}}
-    {{- $publishedParents := where $parents "Draft" false -}}
-    {{- with (first 1 ($publishedParents.ByDate.Reverse)) -}}
-      {{- $home = index . 0 -}}
-    {{- end -}}
-  {{- end -}}
-  {{- with $home -}}
-    {{- partial "post.html" (dict "index" 0 "ctx" $ "page" .) -}}
+  {{- $parents := where .Site.RegularPages "Params.dreamblog_home" true -}}
+  {{- with (first 1 $parents) -}}
+    {{- $parent := index . 0 -}}
+    {{- partial "post.html" (dict "index" 0 "ctx" $ "page" $parent) -}}
   {{- end -}}
 {{- end -}}
