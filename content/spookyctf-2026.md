@@ -6,6 +6,7 @@ url: /post/spookyctf-2026/
 layout: spookyctf-2026
 cover: /images/karma-post-cover-left.svg
 draft: false
+dreamblog_parent: true
 ---
 
 # SpookyCTF 2026

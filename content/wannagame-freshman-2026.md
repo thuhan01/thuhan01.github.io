@@ -7,7 +7,6 @@ layout: spookyctf-2026
 cover: /images/karma-post-cover-left.svg
 draft: false
 dreamblog_parent: true
-dreamblog_home: true
 writeup_group: CTF
 author: Hân
 ---
