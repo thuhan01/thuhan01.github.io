@@ -1,6 +1,10 @@
+{{- $group := .Page.Params.writeup_group | default "CTF" -}}
+{{- $subgroup := .Page.Title -}}
+{{- with .Get "group" -}}{{- $group = . -}}{{- end -}}
+{{- with .Get "subgroup" -}}{{- $subgroup = . -}}{{- end -}}
 {{- $children := slice -}}
 {{- range .Site.RegularPages -}}
-  {{- if and (eq (.Params.writeup_group | default "") "CTF") (eq (.Params.writeup_subgroup | default "") "SpookyCTF 2026") -}}
+  {{- if and (eq (lower (.Params.writeup_group | default "")) (lower $group)) (eq (lower (.Params.writeup_subgroup | default "")) (lower $subgroup)) -}}
     {{- $children = $children | append . -}}
   {{- end -}}
 {{- end -}}

@@ -49,16 +49,22 @@
                 {{- range $subgroups -}}
                   {{- $subgroupName := . -}}
                   {{- $subgroupPosts := slice -}}
+                  {{- $parentLink := "" -}}
                   {{- range $groupPosts -}}
                     {{- if eq (.Params.writeup_subgroup | default "") $subgroupName -}}
                       {{- $subgroupPosts = $subgroupPosts | append . -}}
                     {{- end -}}
                   {{- end -}}
+                  {{- range $site.RegularPages -}}
+                    {{- if and (eq (lower .Title) (lower $subgroupName)) (or .Params.dreamblog_parent (eq .Layout "spookyctf-2026")) -}}
+                      {{- $parentLink = .RelPermalink -}}
+                    {{- end -}}
+                  {{- end -}}
                   {{- $subgroupPosts = sort $subgroupPosts "Date" "desc" -}}
                   <details class="writeup-subgroup">
                     <summary>
-                      {{- if eq $subgroupName "SpookyCTF 2026" -}}
-                        <a class="writeup-subgroup-link" href="{{ "post/spookyctf-2026/" | relURL }}">{{ $subgroupName }}</a>
+                      {{- if $parentLink -}}
+                        <a class="writeup-subgroup-link" href="{{ $parentLink }}">{{ $subgroupName }}</a>
                       {{- else -}}
                         <span>{{ $subgroupName }}</span>
                       {{- end -}}
