@@ -11,7 +11,7 @@ tags:
   - Easy
 cover: ''
 math: false
-draft: true
+draft: false
 author: Hân
 ---
 # hihihaha
