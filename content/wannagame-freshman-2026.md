@@ -4,7 +4,7 @@ description: Các bài write-up của WANNAGAME FRESHMAN 2026.
 date: '2026-12-13T03:15:55.203Z'
 url: /post/wannagame-freshman-2026/
 layout: spookyctf-2026
-cover: [/images/karma-post-cover-left.svg](https://i.pinimg.com/736x/79/f8/12/79f81294cd18d71066a7132da0f7eece.jpg)
+cover: https://i.pinimg.com/736x/79/f8/12/79f81294cd18d71066a7132da0f7eece.jpg
 draft: false
 dreamblog_parent: true
 writeup_group: CTF
