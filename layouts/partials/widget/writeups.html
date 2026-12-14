@@ -26,7 +26,13 @@
               {{- $groupPosts = $groupPosts | append . -}}
               {{- $subgroup := .Params.writeup_subgroup | default "" -}}
               {{- if $subgroup -}}
-                {{- if not (in $subgroups $subgroup) -}}
+                {{- $subgroupExists := false -}}
+                {{- range $subgroups -}}
+                  {{- if eq (lower .) (lower $subgroup) -}}
+                    {{- $subgroupExists = true -}}
+                  {{- end -}}
+                {{- end -}}
+                {{- if not $subgroupExists -}}
                   {{- $subgroups = $subgroups | append $subgroup -}}
                 {{- end -}}
               {{- else -}}
@@ -51,7 +57,7 @@
                   {{- $subgroupPosts := slice -}}
                   {{- $parentLink := "" -}}
                   {{- range $groupPosts -}}
-                    {{- if eq (.Params.writeup_subgroup | default "") $subgroupName -}}
+                    {{- if eq (lower (.Params.writeup_subgroup | default "")) (lower $subgroupName) -}}
                       {{- $subgroupPosts = $subgroupPosts | append . -}}
                     {{- end -}}
                   {{- end -}}

@@ -5,7 +5,7 @@ date: '2026-12-13T08:23:49.139Z'
 categories:
   - Writeup
 writeup_group: CTF
-writeup_subgroup: WANNAGAME FRESHMAN 2026
+writeup_subgroup: WannaGame Freshman 2026
 tags:
   - Medium
   - Pwn
