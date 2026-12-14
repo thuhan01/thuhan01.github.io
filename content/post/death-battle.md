@@ -11,7 +11,7 @@ tags:
   - Medium
 cover: 'https://i.pinimg.com/736x/79/f8/12/79f81294cd18d71066a7132da0f7eece.jpg'
 math: false
-draft: true
+draft: false
 author: Hân
 ---
 # Death Battle
