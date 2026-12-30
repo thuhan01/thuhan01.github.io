@@ -83,10 +83,10 @@ __int64 __fastcall mba_xor_3(unsigned __int8 a1, unsigned __int8 a2)
 Theo mình được hint thì hàm `mba_xor_3` nó chỉ là một hàm `xor` bình thường.
 Theo hàm `quantum_entropy_layer` thì:
 
-- `v5 = (8 * v2) | (v2 >> 5);` bằng với `v5 = v2 >> 2`
+- `v5 = (8 * v2) | (v2 >> 5);` bằng với `ROL(v2, 3)`
 - Điều kiện `if ( (((a2 + 1) * a2) & 1) != 0 )` luôn luôn không xảy ra, nên chắc chắn nó sẽ thực hiện lệnh `else` ở dưới, nghĩa là `v6 = v5 + 90`
 - => `v5 = v6 - 90`
-- `(((unsigned __int8)(v6 - 90) >> 3) | (32 * (v6 - 90)))` bằng `(v5 >> 3) | (v5 << 5)` bằng `v5 << 2`. Mà `v5 = v2 >> 2`.
+- `(((unsigned __int8)(v6 - 90) >> 3) | (32 * (v6 - 90)))` bằng `(v5 >> 3) | (v5 << 5)` bằng `ROR(v5, 3). Mà `v5 = ROL(v2, 3)`.
 - => `(((unsigned __int8)(v6 - 90) >> 3) | (32 * (v6 - 90))) = v2`. 
 => `v3 = v2 ^ Master_key[] = a1 ^ (69 * a2 + 31) ^ (8 * a2) ^ Master_key[]`.
 - Mà hàm `return` về `v3 ^ (69 * a2 + 31) ^ (8 * a2) = a1 ^ Master_key[]`.
