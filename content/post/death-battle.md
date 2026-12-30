@@ -1,19 +1,3 @@
----
-title: Death Battle
-description: ''
-date: '2026-12-14T13:09:35.866Z'
-categories:
-  - Writeup
-writeup_group: CTF
-writeup_subgroup: WannaGame Freshman 2026
-tags:
-  - Pwn
-  - Medium
-cover: 'https://i.pinimg.com/736x/79/f8/12/79f81294cd18d71066a7132da0f7eece.jpg'
-math: false
-draft: false
-author: Hân
----
 # Death Battle
 
 ## Challenge description
